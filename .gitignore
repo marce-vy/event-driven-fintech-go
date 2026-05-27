@@ -1,0 +1,42 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+.envrc
+
+# Go build/test artifacts
+.gocache/
+*.gocache
+bin/
+dist/
+build/
+coverage/
+coverage.*
+*.coverprofile
+*.exe
+*.test
+*.out
+vendor/
+
+# Logs and temporary files
+*.log
+*.log.*
+tmp/
+temp/
+*.tmp
+*.swp
+
+# IDE/editor files
+.idea/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local-only AI/export artifacts
+docs/ai/cursor/
+docs/sanitized-resume.*
+docs/work-sample.*
+ARCHITECTURE.local.md

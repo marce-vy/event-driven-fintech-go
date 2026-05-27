@@ -1,0 +1,14 @@
+.git/
+.gocache/
+.idea/
+.vscode/
+.dockerignore
+Dockerfile*
+*.log*
+.env*
+*.code-workspace
+coverage/
+vendor/
+*.test
+*.out
+ARCHITECTURE.local.md

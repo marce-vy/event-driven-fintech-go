@@ -1,0 +1,40 @@
+name: event-driven-fintech-go
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-example_app_user}
+      POSTGRES_PASSWORD: ${DB_PASS:-change_me_local_only}
+      POSTGRES_DB: ${DB_NAME:-event_driven_payments}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  kafka:
+    image: redpandadata/redpanda:v24.2.12
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - "512M"
+      - --reserve-memory
+      - "0M"
+      - --node-id
+      - "0"
+      - --check=false
+      - --kafka-addr
+      - PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr
+      - PLAINTEXT://localhost:9092
+    ports:
+      - "9092:9092"
+
+volumes:
+  postgres_data:

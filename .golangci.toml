@@ -1,0 +1,26 @@
+[run]
+timeout = "3m"
+tests = true
+
+[linters]
+disable-all = true
+enable = [
+  # Base y correctness
+  "govet",
+  "staticcheck",
+  "unused",
+  "ineffassign",
+  "gosimple"
+]
+
+[linters-settings]
+
+[linters-settings.govet]
+# shadowing está deprecado → se deja al compilador / reviewer
+# no activamos linter shadow explícito
+
+[issues]
+max-issues-per-linter = 0
+max-same-issues = 0
+exclude = ["hugeParam"]
+exclude-dirs = ["vendor", "scripts", "seeds"]
