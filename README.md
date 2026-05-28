@@ -1,5 +1,7 @@
 # Event-Driven Fintech - Payments Backend
 
+[![Go](https://github.com/marce-vy/event-driven-fintech-go/actions/workflows/go.yml/badge.svg)](https://github.com/marce-vy/event-driven-fintech-go/actions/workflows/go.yml)
+
 Portfolio Go backend that models a payment flow across payments,
 wallets, and an external payment gateway adapter.
 
